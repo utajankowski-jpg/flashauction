@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "flashauction",
+  "version": "${version}",
+  "name": "FlashAuction",
+  "description": "Streamer-Auktion: liest /pay-Meldungen im Chat mit und zeigt eine Rangliste. Made by Meinechickens.",
+  "authors": ["Meinechickens"],
+  "license": "MIT",
+  "icon": "assets/flashauction/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.meinechickens.flashauction.FlashAuctionClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
