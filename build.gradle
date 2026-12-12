@@ -16,10 +16,36 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
+// Alle Dateien liegen direkt im Hauptordner (flach)
+sourceSets {
+    main {
+        java {
+            srcDirs = ['.']
+            include '*.java'
+        }
+        resources {
+            srcDirs = []
+        }
+    }
+}
+
 processResources {
-    inputs.property "version", project.version
-    filesMatching("fabric.mod.json") {
-        expand "version": inputs.properties.version
+    inputs.property "version", project.version.toString()
+    from('.') {
+        include 'fabric.mod.json'
+        expand "version": project.version.toString()
+    }
+    from('.') {
+        include 'icon.png'
+        into 'assets/flashauction'
+    }
+    from('.') {
+        include 'nugget.png'
+        into 'assets/flashauction/textures/gui'
+    }
+    from('.') {
+        include 'de_de.json', 'en_us.json'
+        into 'assets/flashauction/lang'
     }
 }
 
