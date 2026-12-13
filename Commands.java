@@ -28,8 +28,7 @@ public final class Commands {
                                                 IntegerArgumentType.getInteger(c, "minuten"),
                                                 StringArgumentType.getString(c, "titel"))))))
                 .then(literal("end").executes(c -> end(c.getSource(), false)))
-                .then(literal("cancel").executes(c -> end(c.getSource(), true)))
-                .then(literal("announce").executes(c -> announce(c.getSource()))));
+                .then(literal("cancel").executes(c -> end(c.getSource(), true))));
         d.register(literal("flashauction").redirect(node));
     }
 
@@ -50,10 +49,6 @@ public final class Commands {
         String itemName = AuctionState.item.isEmpty() ? "" : " | Preis: " + AuctionState.item.getName().getString();
         AuctionState.say(mc, "Gestartet: " + AuctionState.title + " (" + minutes + " Min)" + itemName
                 + " - Menue: K oder /fa", Formatting.YELLOW);
-        if (mc.player != null) {
-            mc.player.networkHandler.sendChatMessage("Auktion gestartet: " + AuctionState.title + " ("
-                    + minutes + " Min). Wer mir bis zum Ende am meisten per /pay schickt, gewinnt!");
-        }
         return 1;
     }
 
@@ -63,15 +58,6 @@ public final class Commands {
             return 0;
         }
         AuctionState.finish(src.getClient(), cancel);
-        return 1;
-    }
-
-    private static int announce(FabricClientCommandSource src) {
-        if (AuctionState.winnerName == null) {
-            AuctionState.say(src.getClient(), "Es gibt noch keinen Gewinner.", Formatting.RED);
-            return 0;
-        }
-        AuctionState.announceWinner(src.getClient());
         return 1;
     }
 }

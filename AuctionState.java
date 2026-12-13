@@ -28,10 +28,6 @@ public final class AuctionState {
         public String payRegex =
                 "(?i)^[^:>\\[\\]]{0,24}?du hast\\s+\\$?\\s*([0-9][0-9.,]*\\s?[kmb]?)\\s*\\$?\\s+von\\s+(.+?)\\s+erhalten";
         public String currencySymbol = "$";
-        /** Gewinner am Ende automatisch in den oeffentlichen Chat schreiben. */
-        public boolean announceWinnerInChat = true;
-        /** Jeden neuen Fuehrenden in den oeffentlichen Chat schreiben. */
-        public boolean announceLeaderInChat = false;
     }
 
     public static final class Payment {
@@ -165,15 +161,7 @@ public final class AuctionState {
             String itemName = item.isEmpty() ? title : item.getName().getString();
             say(mc, "GEWINNER: " + winnerName + " mit " + fmt(totals.get(key)) + "! Gib ihm: " + itemName,
                     Formatting.GOLD);
-            if (config.announceWinnerInChat) announceWinner(mc);
         }
-    }
-
-    public static void announceWinner(MinecraftClient mc) {
-        if (mc.player == null || winnerName == null) return;
-        Long total = totals.get(winnerName.toLowerCase(Locale.ROOT));
-        mc.player.networkHandler.sendChatMessage("Auktion beendet! Gewinner: " + winnerName + " mit "
-                + fmt(total == null ? 0 : total) + " - Glueckwunsch! (" + title + ")");
     }
 
     public static void tick(MinecraftClient mc) {
@@ -239,10 +227,6 @@ public final class AuctionState {
             String nl = leaderKey();
             if (nl != null && !nl.equals(prevLeader)) {
                 say(mc, nameOf(nl) + " fuehrt jetzt mit " + fmt(totals.get(nl)) + "!", Formatting.GOLD);
-                if (config.announceLeaderInChat) {
-                    mc.player.networkHandler.sendChatMessage("Auktion: " + nameOf(nl) + " fuehrt jetzt mit "
-                            + fmt(totals.get(nl)) + "!");
-                }
             }
         }
     }
